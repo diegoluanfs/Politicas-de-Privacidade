@@ -1,63 +1,113 @@
-Política de Privacidade — StackFactory
+# Política de Privacidade — StackFactory
 
-Última atualização: 29 de setembro de 2026
+**Última atualização: 17 de dezembro de 2026**
 
-O StackFactory é um jogo mobile desenvolvido para dispositivos Android. Esta Política de Privacidade explica como as informações podem ser tratadas durante a utilização do aplicativo.
+Esta Política de Privacidade descreve o tratamento de dados pessoais no aplicativo Android StackFactory: Empilhe Blocos (com.diegoluan.stackfactory), incluindo as funcionalidades de conta, publicidade e integração com o ecossistema Lumis Core. O responsável pelo tratamento realizado pelo desenvolvedor do StackFactory pode ser contatado pelo e-mail **dlfs.suporte@gmail.com**.
 
-1. Informações coletadas
+As funcionalidades descritas podem variar conforme a versão instalada, a disponibilidade dos serviços e as escolhas do jogador.
 
-O StackFactory não solicita diretamente informações pessoais como nome, endereço de e-mail, telefone, endereço residencial ou localização do usuário.
+## 1. Informações tratadas e finalidades
 
-O aplicativo pode armazenar determinadas informações localmente no dispositivo, como pontuação e recorde do jogador, necessárias para o funcionamento do jogo.
+| Categoria | Informações e finalidade |
+| --- | --- |
+| Conta e perfil | Nome de exibição, e-mail e identificador de usuário (UID), quando aplicáveis, para autenticação, identificação, gerenciamento de conta e recuperação do perfil. |
+| Progresso e atividade | Pontuações, partidas, horários, recordes, missões, conquistas, preferências e informações de personalização, para funcionamento do jogo, sincronização e recuperação do progresso. |
+| Lumis Core | Identificadores de conta, saldo virtual, registros de operações, itens adquiridos, avatares e cosméticos, conforme as funcionalidades disponíveis, para gerenciamento da conta, inventário e integridade das operações. |
+| Dados técnicos | Identificadores de instalação ou dispositivo, versão do aplicativo e do sistema, características técnicas, registros de falhas e diagnóstico, para operação, segurança, análise e melhoria do serviço, conforme o SDK e as configurações aplicáveis. |
+| Publicidade | Endereço IP (que pode permitir estimar a localização aproximada), identificadores de publicidade e outros identificadores, interações e informações de diagnóstico, para exibição e mensuração de anúncios, análise e prevenção de fraudes. |
+| Compras digitais | Quando a compra ou restauração de produtos estiver disponível, identificadores dos produtos, tokens de compra e identificador de conta ofuscado, para processamento, verificação, restauração e prevenção de fraudes. |
+| Indicações e serviços de jogos | Identificadores, códigos de indicação, dados de atribuição de instalação, pontuações e conquistas, conforme os recursos utilizados, para atribuição de indicações, rankings e serviços de jogos. |
 
-Essas informações armazenadas localmente não são enviadas diretamente aos desenvolvedores do StackFactory.
+O aplicativo não necessita de localização precisa por GPS para sua mecânica de jogo. A estimativa de localização por endereço IP nos serviços de publicidade é distinta de uma solicitação de localização precisa.
 
-2. Publicidade
+## 2. Autenticação e armazenamento
 
-O StackFactory pode utilizar serviços de publicidade de terceiros, como o Google AdMob, para exibir anúncios.
+O StackFactory disponibiliza, na versão 1.9.0, acesso por conta Google, autenticação anônima de visitante e modo offline sem backup de progresso na nuvem. A conta de visitante utiliza um identificador do Firebase e não equivale ao modo offline.
 
-Os provedores de publicidade podem coletar ou utilizar determinadas informações do dispositivo, identificadores, informações relacionadas à publicidade e dados de interação com anúncios, de acordo com suas próprias políticas de privacidade e configurações disponíveis para o usuário.
+Dados de uma conta autenticada podem ser armazenados no Firebase Authentication, Cloud Firestore e serviços vinculados ao Lumis Core. O nome e o e-mail podem ser recebidos do provedor de autenticação quando o jogador escolhe entrar com sua conta Google.
 
-O tratamento dessas informações é realizado pelo respectivo provedor de publicidade e está sujeito às políticas e termos desse provedor.
+A escolha do modo offline evita a necessidade de uma conta Firebase para jogar, mas não implica a interrupção de todo tratamento de dados por serviços independentes, como publicidade. Pontuações, preferências e outros registros podem permanecer no dispositivo. Limpar os dados do aplicativo ou desinstalá-lo pode remover dados locais, mas não exclui automaticamente os registros existentes nos servidores.
 
-3. Serviços de terceiros
+## 3. Telemetria, diagnóstico e preferências de privacidade
 
-O aplicativo pode utilizar serviços fornecidos por terceiros para funcionalidades como publicidade, distribuição do aplicativo e serviços relacionados ao funcionamento do Android.
+Na versão 1.9.0, o módulo próprio de estatísticas e telemetria é desativado por padrão. Quando ativado pelo jogador, pode registrar eventos de sessão, partidas, pontuações, habilidades, recompensas, duração e características técnicas, para análise do funcionamento e evolução do jogo.
 
-Esses serviços podem processar informações de acordo com suas próprias políticas de privacidade.
+A configuração de estatísticas também controla a coleta configurada pelo aplicativo no Firebase Analytics e no Firebase Crashlytics. O jogador pode desativar as estatísticas nas configurações do jogo. Essa ação interrompe os envios do módulo próprio, limpa sua fila local e pode iniciar um pedido de remoção de registros próprios de telemetria no Firestore, quando houver uma conta correspondente. A conclusão depende da conexão e do processamento no serviço. Esse mecanismo não equivale à exclusão de todos os dados de outros serviços.
 
-4. Armazenamento local
+O tratamento necessário para autenticação, sincronização de progresso, segurança e publicidade é independente do consentimento para a telemetria própria.
 
-O StackFactory pode armazenar dados relacionados ao progresso do jogador, como a maior pontuação alcançada, diretamente no dispositivo.
+## 4. Publicidade e serviços do Google
 
-Esses dados permanecem armazenados localmente e podem ser removidos mediante a desinstalação do aplicativo ou pela limpeza dos dados do aplicativo nas configurações do dispositivo.
+O StackFactory utiliza o Google AdMob para exibição de anúncios. O SDK pode coletar e compartilhar dados técnicos e de publicidade, incluindo endereço IP, localização aproximada inferida, interações, diagnóstico e identificadores, para publicidade, análise e segurança/prevenção de fraudes.
 
-5. Compartilhamento de informações
+O aplicativo integra o Google User Messaging Platform (UMP) para apresentar opções de consentimento e privacidade quando aplicáveis. As opções de privacidade de anúncios podem ser acessadas no jogo quando disponibilizadas pelo serviço. Desativar a personalização de anúncios ou redefinir/excluir o identificador publicitário no Android não necessariamente interrompe todo tratamento necessário à entrega, mensuração e segurança dos anúncios.
 
-O StackFactory não vende informações pessoais dos usuários.
+Informações adicionais:
 
-Informações eventualmente processadas por serviços de terceiros, como plataformas de publicidade, são tratadas de acordo com as políticas desses respectivos serviços.
+- [Como o Google usa informações de sites e aplicativos que utilizam seus serviços](https://policies.google.com/technologies/partner-sites?hl=pt-BR)
+- [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR)
+- [Privacidade e segurança no Firebase](https://firebase.google.com/support/privacy)
+- [Divulgação de dados do SDK de publicidade](https://developers.google.com/admob/android/privacy/play-data-disclosure?hl=pt-br)
 
-6. Segurança
+## 5. Lumis Core e compras digitais
 
-Buscamos utilizar medidas razoáveis para proteger as informações relacionadas ao aplicativo. Entretanto, nenhum método de armazenamento ou transmissão de dados pode ser considerado completamente seguro.
+O Lumis Core possibilita o uso de uma conta integrada entre aplicativos participantes do ecossistema. Quando disponível e utilizado, o identificador de conta pode vincular aplicativos, perfil, avatar e itens de escopo global. O progresso e as economias específicas de cada jogo são tratados separadamente, conforme a funcionalidade.
 
-7. Privacidade de crianças
+Quando houver compras digitais pela Google Play, o pagamento é processado pela plataforma. O aplicativo pode receber identificadores de produtos e tokens para verificar a compra e restaurar os itens adquiridos. O fluxo de verificação implementado não requer que o jogador informe dados de cartão bancário ao StackFactory.
 
-O StackFactory não solicita diretamente informações pessoais de crianças.
+## 6. Compartilhamento e transferência de dados
 
-Caso o aplicativo seja disponibilizado para crianças, serão observadas as exigências aplicáveis às plataformas e legislações de proteção de dados e privacidade.
+O desenvolvedor não vende dados pessoais. Dados podem ser tratados por serviços de infraestrutura, autenticação, armazenamento, análise, publicidade, integridade e distribuição, incluindo Firebase, Google Play, Google Play Games Services e AdMob, na medida necessária às finalidades descritas nesta política.
 
-8. Alterações nesta Política de Privacidade
+Prestadores podem tratar informações em nome do desenvolvedor; serviços de publicidade e plataforma também podem realizar tratamentos de acordo com suas próprias políticas. Dados podem ser divulgados quando necessário para cumprir obrigações legais, atender determinações válidas ou proteger direitos e a segurança dos usuários.
 
-Esta Política de Privacidade poderá ser atualizada periodicamente para refletir alterações no aplicativo, nos serviços utilizados ou nas exigências legais aplicáveis.
+Serviços de infraestrutura podem processar dados fora do Brasil. As transferências internacionais devem observar as exigências aplicáveis de proteção de dados e os mecanismos de transferência previstos na legislação.
 
-Quando houver alterações relevantes, a data de atualização indicada no início desta política será modificada.
+## 7. Retenção de dados
 
-9. Contato
+Os dados de conta, progresso e inventário são conservados enquanto necessários à prestação do serviço, à recuperação de dados e à manutenção dos recursos vinculados à conta. Registros técnicos e analíticos são conservados pelo período necessário às suas finalidades e de acordo com as configurações e regras dos serviços utilizados.
 
-Caso tenha dúvidas sobre esta Política de Privacidade ou sobre o tratamento de informações relacionado ao StackFactory, entre em contato:
+Após uma solicitação de exclusão validada, os dados associados à conta devem ser excluídos ou anonimizados, ressalvadas informações que precisem ser conservadas para cumprir obrigação legal, prevenir fraudes, resolver disputas ou exercer direitos. A retenção excepcional deve se limitar à finalidade e ao período necessários. Cópias de segurança e registros de prestadores podem estar sujeitos aos respectivos ciclos de retenção e descarte.
 
-E-mail: dlfs.suporte@gmail.com
+Para informações sobre a retenção de uma categoria específica ou sobre o andamento de um pedido, utilize o canal de atendimento abaixo.
 
-Aplicativo: StackFactory
+## 8. Exclusão de conta e dados
+
+**[Solicitar exclusão da conta e dos dados do StackFactory](https://forms.gle/V2kZ2H2GVbAQAjdr6)**
+
+A solicitação também pode ser realizada dentro do aplicativo, quando autenticado, pelo recurso **Excluir conta** nas opções da conta. O pedido é registrado para processamento; seu envio não significa que a exclusão já foi concluída.
+
+Informe os dados mínimos necessários para identificar a conta. Pode ser necessária a verificação da titularidade para evitar exclusões indevidas. Não envie sua senha, códigos de autenticação ou dados de cartão.
+
+Caso utilize uma conta integrada Lumis Core, informe se deseja excluir a conta compartilhada e seus dados associados ou solicitar apenas a remoção dos dados específicos do StackFactory. O atendimento deve esclarecer o alcance e as consequências de cada pedido; desvincular um jogo não equivale a excluir integralmente uma conta.
+
+Também é possível solicitar acesso, correção ou exclusão de informações pelo e-mail **dlfs.suporte@gmail.com**. O atendimento informará o procedimento, as eventuais limitações legais e o andamento da solicitação. A simples desinstalação do jogo não substitui esse procedimento.
+
+## 9. Segurança
+
+Os serviços Firebase e Google utilizados pelo aplicativo empregam conexões protegidas em trânsito. O aplicativo inclui mecanismos de autenticação e de verificação de integridade para proteger operações vinculadas à conta, conforme a disponibilidade e a configuração dos serviços.
+
+Nenhuma medida de segurança elimina completamente todos os riscos. O jogador deve proteger suas credenciais e comunicar suspeitas de uso indevido pelo canal de contato.
+
+## 10. Privacidade de crianças e adolescentes
+
+A proteção dos dados de crianças e adolescentes deve observar seu melhor interesse, a legislação aplicável e as políticas da Google Play. A classificação indicativa de conteúdo não substitui a avaliação do público ao qual o aplicativo é efetivamente destinado.
+
+Quando o aplicativo for destinado a crianças, inclusive como parte de um público misto, o desenvolvedor deverá observar os requisitos adicionais aplicáveis à coleta de dados, publicidade, consentimento e proteção desse público. Pais ou responsáveis podem entrar em contato para solicitar informações, exercer direitos ou solicitar a exclusão de dados de menores, após verificação adequada.
+
+## 11. Direitos dos titulares e bases legais
+
+Nos termos da Lei Geral de Proteção de Dados Pessoais (LGPD), quando aplicável, o titular pode solicitar confirmação do tratamento, acesso, correção, informações sobre compartilhamento, anonimização, bloqueio ou eliminação de dados nas hipóteses legais, portabilidade, revogação do consentimento e revisão de tratamentos automatizados nas hipóteses previstas em lei.
+
+Conforme a finalidade e o contexto, o tratamento pode se fundamentar na execução do serviço solicitado pelo usuário, no consentimento quando exigido, no cumprimento de obrigação legal ou no legítimo interesse devidamente avaliado, respeitados os direitos dos titulares e as exigências específicas para menores de idade. As opções de privacidade podem ser alteradas conforme as configurações disponibilizadas.
+
+Para exercer seus direitos, entre em contato pelo e-mail indicado abaixo. A identificação do solicitante poderá ser verificada de maneira proporcional e segura.
+
+## 12. Alterações e contato
+
+Esta política poderá ser atualizada para refletir mudanças no aplicativo, serviços ou requisitos legais. A data da última atualização será indicada no início do documento.
+
+**Aplicativo:** StackFactory: Empilhe Blocos  
+**Responsável pelo atendimento de privacidade:** desenvolvedor do StackFactory  
+**E-mail:** dlfs.suporte@gmail.com  
+**Solicitação de exclusão:** https://forms.gle/V2kZ2H2GVbAQAjdr6
