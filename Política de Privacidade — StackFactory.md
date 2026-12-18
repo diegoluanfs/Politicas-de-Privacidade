@@ -23,11 +23,11 @@ O aplicativo não necessita de localização precisa por GPS para sua mecânica 
 
 ## 2. Autenticação e armazenamento
 
-O StackFactory disponibiliza acesso por conta Google, autenticação anônima de visitante, acesso por e-mail quando o provedor está disponível e modo offline sem backup de progresso na nuvem. A conta de visitante utiliza um identificador do Firebase e não equivale ao modo offline.
+Na versão 1.9.1, o acesso ao jogo requer uma conta autenticada: cadastro e login por e-mail e senha (com recuperação de senha) ou entrada com conta Google. Perfis anônimos de versões anteriores podem vincular uma identidade de conta; não há combinação automática de contas distintas. Versões anteriores podem oferecer acesso de visitante ou offline sem conta.
 
 Dados de uma conta autenticada podem ser armazenados no Firebase Authentication, Cloud Firestore e serviços vinculados ao Lumis Core. O nome e o e-mail podem ser recebidos do provedor de autenticação quando o jogador escolhe entrar com sua conta Google.
 
-A escolha do modo offline evita a necessidade de uma conta Firebase para jogar, mas não implica a interrupção de todo tratamento de dados por serviços independentes, como publicidade. Pontuações, preferências e outros registros podem permanecer no dispositivo. Limpar os dados do aplicativo ou desinstalá-lo pode remover dados locais, mas não exclui automaticamente os registros existentes nos servidores.
+Na versão 1.9.1, a autenticação inicial requer conexão. Uma sessão autenticada já existente pode permitir funcionamento local durante indisponibilidade de rede; recursos remotos dependem da conexão. A ausência de conexão não equivale à revogação de consentimento. Pontuações, preferências e outros registros podem permanecer no dispositivo. Limpar os dados do aplicativo ou desinstalá-lo pode remover dados locais, mas não exclui automaticamente os registros existentes nos servidores.
 
 ## 3. Telemetria, diagnóstico e preferências de privacidade
 
@@ -35,7 +35,7 @@ Na versão 1.9.0, o módulo próprio de estatísticas e telemetria é desativado
 
 A configuração de estatísticas também controla a coleta configurada pelo aplicativo no Firebase Analytics e no Firebase Crashlytics. O jogador pode desativar as estatísticas nas configurações do jogo. Essa ação interrompe os envios do módulo próprio, limpa sua fila local e pode iniciar um pedido de remoção de registros próprios de telemetria no Firestore, quando houver uma conta correspondente. A conclusão depende da conexão e do processamento no serviço. Esse mecanismo não equivale à exclusão de todos os dados de outros serviços.
 
-Na versão 1.9.1, o Analytics e os relatórios de falhas do Crashlytics em produção ficam desativados por padrão e podem ser ativados separadamente da publicidade por uma nova escolha de estatísticas de um jogador que declarou idade adulta. Não são feitas novas cópias de eventos analíticos associadas ao UID no Firestore; o SDK de Analytics trata a fila dos novos eventos. O aplicativo não usa o consentimento de Analytics para armazenamento publicitário, personalização de anúncios ou envio de dados de usuário para publicidade. A desativação interrompe novos eventos opcionais e redefine os dados analíticos locais conforme recursos do SDK; não comprova exclusão de eventos já enviados ao Google. Solicitações de exclusão de registros antigos do Firestore continuam disponíveis.
+Na versão 1.9.1, o Analytics e os relatórios de falhas do Crashlytics em produção permanecem desativados até uma escolha explícita do jogador que declarou idade adulta. Na primeira utilização elegível, o aplicativo recomenda ativar estatísticas e permite recusar sem perder acesso ao jogo. Preferências anteriores de recusa são preservadas; a escolha é separada da publicidade. Não são feitas novas cópias de eventos analíticos associadas ao UID no Firestore; o SDK de Analytics trata a fila dos novos eventos. O aplicativo não usa o consentimento de Analytics para armazenamento publicitário, personalização de anúncios ou envio de dados de usuário para publicidade. A desativação interrompe novos eventos opcionais e redefine os dados analíticos locais conforme recursos do SDK; não comprova exclusão de eventos já enviados ao Google. Solicitações de exclusão de registros antigos do Firestore continuam disponíveis.
 
 O tratamento necessário para autenticação, sincronização de progresso, segurança e publicidade é independente do consentimento para a telemetria própria.
 
