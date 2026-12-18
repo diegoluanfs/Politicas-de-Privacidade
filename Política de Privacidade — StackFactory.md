@@ -1,10 +1,10 @@
 # Política de Privacidade — StackFactory
 
-**Última atualização: 17 de dezembro de 2026**
+**Última atualização: 18 de dezembro de 2026**
 
 Esta Política de Privacidade descreve o tratamento de dados pessoais no aplicativo Android StackFactory: Empilhe Blocos (com.diegoluan.stackfactory), incluindo as funcionalidades de conta, publicidade e integração com o ecossistema Lumis Core. O responsável pelo tratamento realizado pelo desenvolvedor do StackFactory pode ser contatado pelo e-mail **dlfs.suporte@gmail.com**.
 
-As funcionalidades descritas podem variar conforme a versão instalada, a disponibilidade dos serviços e as escolhas do jogador.
+As funcionalidades descritas podem variar conforme a versão instalada, a disponibilidade dos serviços e as escolhas do jogador. As disposições específicas da versão 1.9.1 descrevem seu comportamento quando essa versão estiver instalada; não significam que ela já esteja disponível na loja.
 
 ## 1. Informações tratadas e finalidades
 
@@ -14,7 +14,8 @@ As funcionalidades descritas podem variar conforme a versão instalada, a dispon
 | Progresso e atividade | Pontuações, partidas, horários, recordes, missões, conquistas, preferências e informações de personalização, para funcionamento do jogo, sincronização e recuperação do progresso. |
 | Lumis Core | Identificadores de conta, saldo virtual, registros de operações, itens adquiridos, avatares e cosméticos, conforme as funcionalidades disponíveis, para gerenciamento da conta, inventário e integridade das operações. |
 | Dados técnicos | Identificadores de instalação ou dispositivo, versão do aplicativo e do sistema, características técnicas, registros de falhas e diagnóstico, para operação, segurança, análise e melhoria do serviço, conforme o SDK e as configurações aplicáveis. |
-| Publicidade | Endereço IP (que pode permitir estimar a localização aproximada), identificadores de publicidade e outros identificadores, interações e informações de diagnóstico, para exibição e mensuração de anúncios, análise e prevenção de fraudes. |
+| Publicidade | Endereço IP (que pode permitir estimar a localização aproximada), identificadores técnicos, interações e informações de diagnóstico, para exibição e mensuração de anúncios, análise e prevenção de fraudes. As permissões de identificador de publicidade foram removidas na versão 1.9.1; outras versões podem ter comportamento diferente. |
+| Faixa etária (1.9.1) | Grupo etário calculado no dispositivo a partir de informação voluntária para adequar publicidade e estatísticas. A data de nascimento exata não é armazenada nem enviada; apenas o grupo etário fica salvo localmente, fora do backup do aplicativo. |
 | Compras digitais | Quando a compra ou restauração de produtos estiver disponível, identificadores dos produtos, tokens de compra e identificador de conta ofuscado, para processamento, verificação, restauração e prevenção de fraudes. |
 | Indicações e serviços de jogos | Identificadores, códigos de indicação, dados de atribuição de instalação, pontuações e conquistas, conforme os recursos utilizados, para atribuição de indicações, rankings e serviços de jogos. |
 
@@ -22,7 +23,7 @@ O aplicativo não necessita de localização precisa por GPS para sua mecânica 
 
 ## 2. Autenticação e armazenamento
 
-O StackFactory disponibiliza, na versão 1.9.0, acesso por conta Google, autenticação anônima de visitante e modo offline sem backup de progresso na nuvem. A conta de visitante utiliza um identificador do Firebase e não equivale ao modo offline.
+O StackFactory disponibiliza acesso por conta Google, autenticação anônima de visitante, acesso por e-mail quando o provedor está disponível e modo offline sem backup de progresso na nuvem. A conta de visitante utiliza um identificador do Firebase e não equivale ao modo offline.
 
 Dados de uma conta autenticada podem ser armazenados no Firebase Authentication, Cloud Firestore e serviços vinculados ao Lumis Core. O nome e o e-mail podem ser recebidos do provedor de autenticação quando o jogador escolhe entrar com sua conta Google.
 
@@ -34,11 +35,15 @@ Na versão 1.9.0, o módulo próprio de estatísticas e telemetria é desativado
 
 A configuração de estatísticas também controla a coleta configurada pelo aplicativo no Firebase Analytics e no Firebase Crashlytics. O jogador pode desativar as estatísticas nas configurações do jogo. Essa ação interrompe os envios do módulo próprio, limpa sua fila local e pode iniciar um pedido de remoção de registros próprios de telemetria no Firestore, quando houver uma conta correspondente. A conclusão depende da conexão e do processamento no serviço. Esse mecanismo não equivale à exclusão de todos os dados de outros serviços.
 
+Na versão 1.9.1, o Analytics e os relatórios de falhas do Crashlytics em produção ficam desativados por padrão e podem ser ativados separadamente da publicidade por uma nova escolha de estatísticas de um jogador que declarou idade adulta. Não são feitas novas cópias de eventos analíticos associadas ao UID no Firestore; o SDK de Analytics trata a fila dos novos eventos. O aplicativo não usa o consentimento de Analytics para armazenamento publicitário, personalização de anúncios ou envio de dados de usuário para publicidade. A desativação interrompe novos eventos opcionais e redefine os dados analíticos locais conforme recursos do SDK; não comprova exclusão de eventos já enviados ao Google. Solicitações de exclusão de registros antigos do Firestore continuam disponíveis.
+
 O tratamento necessário para autenticação, sincronização de progresso, segurança e publicidade é independente do consentimento para a telemetria própria.
 
 ## 4. Publicidade e serviços do Google
 
 O StackFactory utiliza o Google AdMob para exibição de anúncios. O SDK pode coletar e compartilhar dados técnicos e de publicidade, incluindo endereço IP, localização aproximada inferida, interações, diagnóstico e identificadores, para publicidade, análise e segurança/prevenção de fraudes.
+
+Na versão 1.9.1, as solicitações comerciais de anúncios são limitadas a quem declarou idade adulta e para quem o UMP autoriza solicitações. O aplicativo configura anúncios não personalizados, conteúdo de classificação geral e desativa o identificador próprio do editor. A configuração não significa ausência de tratamento técnico pelo SDK, e versões anteriores podem se comportar de maneira diferente. O jogo continua disponível sem anúncios comerciais ou coleta analítica opcional para menores de idade e para quem não informou idade.
 
 O aplicativo integra o Google User Messaging Platform (UMP) para apresentar opções de consentimento e privacidade quando aplicáveis. As opções de privacidade de anúncios podem ser acessadas no jogo quando disponibilizadas pelo serviço. Desativar a personalização de anúncios ou redefinir/excluir o identificador publicitário no Android não necessariamente interrompe todo tratamento necessário à entrega, mensuração e segurança dos anúncios.
 
@@ -93,7 +98,7 @@ Nenhuma medida de segurança elimina completamente todos os riscos. O jogador de
 
 A proteção dos dados de crianças e adolescentes deve observar seu melhor interesse, a legislação aplicável e as políticas da Google Play. A classificação indicativa de conteúdo não substitui a avaliação do público ao qual o aplicativo é efetivamente destinado.
 
-Quando o aplicativo for destinado a crianças, inclusive como parte de um público misto, o desenvolvedor deverá observar os requisitos adicionais aplicáveis à coleta de dados, publicidade, consentimento e proteção desse público. Pais ou responsáveis podem entrar em contato para solicitar informações, exercer direitos ou solicitar a exclusão de dados de menores, após verificação adequada.
+O público pretendido do StackFactory é composto por adolescentes e adultos. Na versão 1.9.1, uma informação de idade neutra e voluntária permite limitar recursos opcionais; os dados necessários aos serviços escolhidos pelo jogador continuam sujeitos às regras de privacidade e às obrigações aplicáveis. Quando o aplicativo for destinado a crianças, inclusive como parte de um público misto, o desenvolvedor deverá observar os requisitos adicionais aplicáveis à coleta de dados, publicidade, consentimento e proteção desse público. Pais ou responsáveis podem entrar em contato para solicitar informações, exercer direitos ou solicitar a exclusão de dados de menores, após verificação adequada.
 
 ## 11. Direitos dos titulares e bases legais
 
